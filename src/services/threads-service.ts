@@ -63,3 +63,22 @@ export function analyzeScreenshot(
   );
 }
 
+export function getDraftFeedback(threadId: string, draftText: string) {
+  return apiRequest<{ feedback: string }>(
+    `/api/threads/${threadId}/draft-feedback`,
+    {
+      authenticated: true,
+      method: 'POST',
+      body: JSON.stringify({ draftText }),
+    },
+  );
+}
+
+export function archiveThread(threadId: string) {
+  return apiRequest<{ thread: unknown }>(`/api/threads/${threadId}`, {
+    authenticated: true,
+    method: 'PATCH',
+    body: JSON.stringify({ status: 'archived' }),
+  });
+}
+

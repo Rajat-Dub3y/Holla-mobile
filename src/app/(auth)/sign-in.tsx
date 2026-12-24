@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'expo-router';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth';
 import {
   ActivityIndicator,
   Pressable,
@@ -19,14 +19,40 @@ export default function SignInScreen() {
   const [submitting, setSubmitting] = useState(false);
 
   const submit = async () => {
+    if (!email.trim() || password.length < 6) {
+      setError('Enter a valid email and a password of at least 6 characters.');
+      return;
+    }
     setError(null);
     setSubmitting(true);
     try {
       await signInWithEmailAndPassword(auth, email.trim(), password);
     } catch (signInError) {
-      setError(signInError instanceof Error ? signInError.message : 'Sign in failed');
+      const code = (signInError as { code?: string }).code;
+      setError(
+        code === 'auth/invalid-credential'
+          ? 'Email or password is incorrect.'
+          : code === 'auth/user-disabled'
+            ? 'This account has been disabled.'
+            : code === 'auth/too-many-requests'
+              ? 'Too many attempts. Try again later.'
+              : 'Sign in failed. Please try again.',
+      );
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const resetPassword = async () => {
+    if (!email.trim()) {
+      setError('Enter your email first to reset your password.');
+      return;
+    }
+    try {
+      await sendPasswordResetEmail(auth, email.trim());
+      setError('Password reset email sent.');
+    } catch {
+      setError('Could not send password reset email.');
     }
   };
 
@@ -53,6 +79,9 @@ export default function SignInScreen() {
       {error ? <Text style={styles.error}>{error}</Text> : null}
       <Pressable disabled={submitting} onPress={submit} style={styles.button}>
         {submitting ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Sign in</Text>}
+      </Pressable>
+      <Pressable onPress={() => void resetPassword()}>
+        <Text style={styles.link}>Reset password</Text>
       </Pressable>
       <Link href="/(auth)/register" style={styles.link}>Create an account</Link>
     </View>

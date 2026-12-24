@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { ActivityIndicator, Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, AppState, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ErrorState, LoadingState } from '@/components/feedback-states';
 import { Screen } from '@/components/screen';
@@ -13,8 +13,16 @@ import { hollaColors, hollaRadius, hollaSpacing } from '@/theme/tokens';
 export default function ProfileScreen() {
   const { signOut, user } = useAuth();
   const meQuery = useQuery({ queryKey: ['me'], queryFn: getMe });
+  const { refetch: refetchMe } = meQuery;
   const [billingLoading, setBillingLoading] = useState(false);
   const [billingMessage, setBillingMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void refetchMe();
+    });
+    return () => subscription.remove();
+  }, [refetchMe]);
 
   if (meQuery.isLoading) return <Screen><LoadingState label="Loading profile" /></Screen>;
   if (meQuery.isError) {

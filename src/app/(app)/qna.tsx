@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
 import { askCoach } from '@/services/learning-service';
+import { ApiError } from '@/services/api-client';
 import { hollaColors, hollaRadius, hollaSpacing } from '@/theme/tokens';
 
 export default function QnaScreen() {
@@ -26,7 +27,11 @@ export default function QnaScreen() {
           value={question}
         />
         {mutation.isError ? (
-          <Text style={styles.error}>{mutation.error instanceof Error ? mutation.error.message : 'Could not get answer'}</Text>
+          <Text style={styles.error}>
+            {mutation.error instanceof ApiError && mutation.error.status === 402
+              ? 'You are out of learning credits.'
+              : mutation.error instanceof Error ? mutation.error.message : 'Could not get answer'}
+          </Text>
         ) : null}
         {mutation.data ? (
           <View style={styles.answerCard}>

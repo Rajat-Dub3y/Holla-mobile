@@ -12,12 +12,25 @@ export default function RegisterScreen() {
   const [submitting, setSubmitting] = useState(false);
 
   const submit = async () => {
+    if (!email.trim() || password.length < 6) {
+      setError('Enter a valid email and a password of at least 6 characters.');
+      return;
+    }
     setError(null);
     setSubmitting(true);
     try {
       await createUserWithEmailAndPassword(auth, email.trim(), password);
     } catch (registrationError) {
-      setError(registrationError instanceof Error ? registrationError.message : 'Registration failed');
+      const code = (registrationError as { code?: string }).code;
+      setError(
+        code === 'auth/email-already-in-use'
+          ? 'An account already exists for this email.'
+          : code === 'auth/invalid-email'
+            ? 'Enter a valid email address.'
+            : code === 'auth/weak-password'
+              ? 'Choose a stronger password.'
+              : 'Registration failed. Please try again.',
+      );
     } finally {
       setSubmitting(false);
     }

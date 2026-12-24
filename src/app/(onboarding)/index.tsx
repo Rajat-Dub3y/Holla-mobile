@@ -13,8 +13,18 @@ const vibes = [
   ['Introvert', 'introvert'],
   ['Entrepreneur', 'entrepreneur'],
 ] as const;
-const commStyles = ['Direct', 'Playful', 'Thoughtful'];
-const focusAreas = ['Better conversations', 'More matches', 'Date confidence'];
+const commStyles = [
+  ['Direct and confident', 'direct'],
+  ['Thoughtful but I overthink', 'thoughtful'],
+  ['Playful and casual', 'playful'],
+  ['Quiet until I warm up', 'quiet'],
+] as const;
+const focusAreas = [
+  ['Starting conversations', 'openers'],
+  ['Keeping them going', 'keeping'],
+  ['Moving to a date', 'dates'],
+  ['Not knowing what to say', 'confidence'],
+] as const;
 
 export default function OnboardingScreen() {
   const { refreshProfile } = useAuth();
@@ -67,8 +77,8 @@ export default function OnboardingScreen() {
   const questions = [
     { title: 'Which apps do you use?', options: apps, selected: selectedApps, setSelected: setSelectedApps, multiple: true },
     { title: 'Which vibes fit you?', options: vibes.map(([label]) => label), selected: selectedVibes, setSelected: setSelectedVibes, multiple: true },
-    { title: 'How do you communicate?', options: commStyles, selected: commStyle ? [commStyle] : [], setSelected: (values: string[]) => setCommStyle(values[0] ?? ''), multiple: false },
-    { title: 'What do you want to improve?', options: focusAreas, selected: focus ? [focus] : [], setSelected: (values: string[]) => setFocus(values[0] ?? ''), multiple: false },
+    { title: 'How do you communicate?', options: commStyles.map(([label]) => label), selected: commStyle ? [commStyles.find(([, id]) => id === commStyle)?.[0] ?? ''] : [], setSelected: (values: string[]) => setCommStyle(commStyles.find(([label]) => label === values[0])?.[1] ?? ''), multiple: false },
+    { title: 'What do you want to improve?', options: focusAreas.map(([label]) => label), selected: focus ? [focusAreas.find(([, id]) => id === focus)?.[0] ?? ''] : [], setSelected: (values: string[]) => setFocus(focusAreas.find(([label]) => label === values[0])?.[1] ?? ''), multiple: false },
   ];
 
   if (step === 4) {

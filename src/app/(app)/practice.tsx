@@ -6,6 +6,7 @@ import { ErrorState, LoadingState } from '@/components/feedback-states';
 import { Screen } from '@/components/screen';
 import { getMe } from '@/services/profile-service';
 import { practiceTurn } from '@/services/learning-service';
+import { ApiError } from '@/services/api-client';
 import { PracticeMessage } from '@/types/learning';
 import { hollaColors, hollaRadius, hollaSpacing } from '@/theme/tokens';
 
@@ -64,7 +65,11 @@ export default function PracticeScreen() {
           </View>
         ) : null}
         {mutation.isError ? (
-          <Text style={styles.error}>{mutation.error instanceof Error ? mutation.error.message : 'Practice turn failed'}</Text>
+          <Text style={styles.error}>
+            {mutation.error instanceof ApiError && mutation.error.status === 402
+              ? 'You are out of learning credits.'
+              : mutation.error instanceof Error ? mutation.error.message : 'Practice turn failed'}
+          </Text>
         ) : null}
       </ScrollView>
       <View style={styles.composer}>

@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ActivityIndicator, Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { ActivityIndicator, Alert, AppState, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ErrorState, LoadingState } from '@/components/feedback-states';
 import { Screen } from '@/components/screen';
@@ -27,8 +28,16 @@ const plans = [
 
 export default function PlansScreen() {
   const meQuery = useQuery({ queryKey: ['me'], queryFn: getMe });
+  const { refetch: refetchMe } = meQuery;
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void refetchMe();
+    });
+    return () => subscription.remove();
+  }, [refetchMe]);
 
   if (meQuery.isLoading) return <Screen><LoadingState label="Loading plans" /></Screen>;
   if (meQuery.isError) return <Screen><ErrorState message={meQuery.error.message} onRetry={() => void meQuery.refetch()} /></Screen>;
@@ -77,6 +86,7 @@ export default function PlansScreen() {
   return (
     <Screen scrollable>
       <View style={styles.content}>
+        <Pressable onPress={() => router.back()}><Text style={styles.back}>← Back</Text></Pressable>
         <Text style={styles.eyebrow}>PLAN</Text>
         <Text style={styles.title}>Plans</Text>
         <Text style={styles.subtitle}>Current subscription: {tier}</Text>
@@ -121,6 +131,7 @@ export default function PlansScreen() {
 
 const styles = StyleSheet.create({
   content: { flexGrow: 1, gap: hollaSpacing.lg, padding: hollaSpacing.xl },
+  back: { color: hollaColors.secondary, fontWeight: '700' },
   eyebrow: { color: hollaColors.primary, fontFamily: 'monospace', fontSize: 11 },
   title: { color: hollaColors.text, fontFamily: 'serif', fontSize: 32, fontWeight: '700' },
   subtitle: { color: hollaColors.textMuted },

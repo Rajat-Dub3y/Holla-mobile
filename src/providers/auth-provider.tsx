@@ -72,7 +72,12 @@ export function AuthProvider({ children }: PropsWithChildren) {
       if (nextUser) {
         try {
           await refreshProfile();
-        } catch {}
+        } catch (error) {
+          console.warn(
+            'Holla profile/session initialization failed:',
+            error instanceof Error ? error.message : 'Unknown error',
+          );
+        }
       }
       setIsInitializing(false);
     });
