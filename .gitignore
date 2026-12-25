@@ -46,3 +46,6 @@ example
 .agents/skills/react-native-nitro-google-signin
 .claude/skills/react-native-nitro-google-signin
 # @generated expo skills end
+
+
+google-services.json

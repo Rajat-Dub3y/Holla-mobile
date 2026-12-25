@@ -14,6 +14,7 @@
     },
     "android": {
       "package": "com.rajatdubey.holla",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#F5F0E8",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -44,11 +45,27 @@
           "microphonePermission": false
         }
       ],
-      "expo-apple-authentication"
+      "expo-apple-authentication",
+      [
+        "react-native-nitro-google-signin",
+        {
+          "androidGoogleServicesFile": "./google-services.json"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "291eeae2-d508-4bfc-9352-57089ada5bcf"
+      }
     }
   }
 }

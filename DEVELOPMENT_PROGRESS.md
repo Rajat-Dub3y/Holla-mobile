@@ -6,6 +6,10 @@ Stabilization pass completed for static audit and platform export gates. Live Fi
 
 ## Follow-up corrections
 
+- Android Firebase native Google setup: added `expo.android.googleServicesFile: "./google-services.json"` and registered `react-native-nitro-google-signin` with supported `androidGoogleServicesFile: "./google-services.json"` plugin option.
+- Added `react-native-nitro-modules` directly as a peer dependency of `react-native-nitro-google-signin`.
+- Verified the installed plugin options and Expo public config. No generated Android Gradle files or authentication logic changed.
+- Remaining Google requirements: development-build signing SHA-1/SHA-256 registration, Firebase Google provider verification, public Web OAuth client ID environment configuration, iOS Google setup if applicable, and native physical-device testing.
 - Critical auth/entry correction: public `/landing` route added; unauthenticated app entry routes to landing, with Get Started and Sign In opening social auth.
 - Mobile email/password UI and registration route removed. Holla Next.js Google flow was inspected: Google popup/redirect with Firebase; Apple is currently a website “coming soon” placeholder.
 - Native Google Sign-In package and Expo Apple Authentication/crypto dependencies installed. Social auth exchanges provider credentials with Firebase, then preserves `/api/auth/session` and `/api/user/me` initialization.

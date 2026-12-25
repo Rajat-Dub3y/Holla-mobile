@@ -7,6 +7,9 @@ The native Google module requires a development/standalone build; it is not Expo
 Required:
 
 - Android `google-services.json` and/or Firebase Android OAuth configuration.
+- This repository now references `./google-services.json` from `expo.android.googleServicesFile`.
+- `react-native-nitro-google-signin` is registered with its supported `androidGoogleServicesFile` option.
+- `react-native-nitro-modules` is a direct dependency because it is a required peer of `react-native-nitro-google-signin`.
 - iOS `GoogleService-Info.plist`.
 - Android OAuth Android client with correct package and SHA-1/SHA-256 certificates.
 - iOS OAuth client and reversed client ID URL scheme.
