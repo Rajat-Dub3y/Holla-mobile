@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "419506661639",
+    "project_id": "holla-fe2db",
+    "storage_bucket": "holla-fe2db.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:419506661639:android:e79a8979cbeff26ba5bda2",
+        "android_client_info": {
+          "package_name": "com.rajatdubey.holla"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "419506661639-0k5ths37a5ea63gpnbpnco7mt2uuapik.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.rajatdubey.holla",
+            "certificate_hash": "52b6e222e90685227db647669a4a113aa2af0d6c"
+          }
+        },
+        {
+          "client_id": "419506661639-cpoensve23asuf6ukhvqlvl2v5878lir.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnLRm8aRPquZ80SHHPtP8rulzYSaMHhbs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "419506661639-cpoensve23asuf6ukhvqlvl2v5878lir.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
