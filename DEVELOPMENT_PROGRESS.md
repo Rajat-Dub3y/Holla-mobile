@@ -4,6 +4,37 @@
 
 Stabilization pass completed for static audit and platform export gates. Live Firebase/backend/device end-to-end tests remain unavailable. Billing remains existing web checkout, not native store billing. Google/Apple sign-in remains deferred.
 
+## Follow-up corrections
+
+- Critical auth/entry correction: public `/landing` route added; unauthenticated app entry routes to landing, with Get Started and Sign In opening social auth.
+- Mobile email/password UI and registration route removed. Holla Next.js Google flow was inspected: Google popup/redirect with Firebase; Apple is currently a website “coming soon” placeholder.
+- Native Google Sign-In package and Expo Apple Authentication/crypto dependencies installed. Social auth exchanges provider credentials with Firebase, then preserves `/api/auth/session` and `/api/user/me` initialization.
+- Validation: `npx expo lint` passed; `npx tsc --noEmit` passed; Android and iOS production exports passed after auth corrections.
+- Native runtime device tests not executed; Google/Apple success, cancellation, Firebase credential exchange, and backend session initialization remain blocked pending native provider/developer configuration and a development build.
+- Google is not claimed complete: native Firebase/Google configuration requires `google-services.json`, `GoogleService-Info.plist`, OAuth client IDs, SHA-1s, reversed iOS URL scheme, and a development build. The Google config plugin is intentionally not enabled without those files.
+- Apple code is implemented for iOS and requires Apple Developer Sign in with Apple capability/service-ID/Firebase OAuth setup plus a development build.
+- Authentication runtime/device tests remain not executed.
+
+- Dependency restore completed successfully: Node.js v22.22.0, npm 10.9.4; manifests and lockfile root dependencies consistent.
+- No Expo/Metro process held project files. The only Node process identified was the VS/Codex runtime. Renaming the damaged `node_modules` and running `npm ci` succeeded; a prior Windows EPERM target was `node_modules/@unrs/resolver-binding-win32-x64-msvc/resolver.win32-x64-msvc.node`.
+- Clean-environment commands: `npm ci` passed; `npx expo lint` passed; `npx tsc --noEmit` passed; Android production export passed; iOS production export passed.
+- Android export output: `dist-android-clean`.
+- iOS export output: `dist-ios-clean`.
+- Remaining npm warnings: Firebase packages in the installed graph declare Node >=24.12.0 while environment Node is v22.22.0; packages installed and validations completed, but this engine mismatch should be treated as a remaining environment warning. npm audit reports 3 moderate vulnerabilities.
+- New export directories and renamed damaged dependency backup were cleaned from the working directory after validation.
+- Targeted cleanup of `node_modules.bad-20261225-042829` remains blocked: Windows reports access denied for `@unrs\resolver-binding-win32-x64-msvc\resolver.win32-x64-msvc.node`; no project Expo/Metro process was identified holding the project directory. The backup remains untracked and was not used for validation.
+
+- Added [src/types/css.d.ts](/D:/Projects/holla-mobile/src/types/css.d.ts) for web CSS module declarations.
+- Added `dist-web/` to `.gitignore` and removed tracked `dist-web` files from the Git index; local generated directory was preserved.
+- Verified draft feedback request `{ draftText }` and response `{ feedback }` against the Next.js route.
+- Verified onboarding communication IDs (`direct`, `thoughtful`, `playful`, `quiet`) and focus IDs (`openers`, `keeping`, `dates`, `confidence`) against the Next.js web implementation and updated mobile values.
+- Updated splash and Android adaptive-icon backgrounds to Holla cream `#F5F0E8`; app name Holla and light appearance retained.
+- Password-reset success is displayed separately in success styling.
+- Confirmed direct dependencies `axios`, `react-hook-form`, `zod`, and `zustand` are unused and removed. Zod may remain transitively in the lockfile.
+- Added [navigation audit](/D:/Projects/holla-mobile/NAVIGATION_AUDIT.md); no disruptive route restructure performed pending native runtime verification.
+- `npm ci` could not complete in this environment due Windows EPERM unlink access on `node_modules/@unrs/...resolver.win32-x64-msvc.node`, including after stopping dev servers and targeted dependency-directory cleanup attempts.
+- Subsequent lint/tsc/export validation could not use a clean local install because `node_modules` became damaged/partially removed and npx attempted temporary packages or reported missing project dependencies.
+
 ## Stabilization findings and fixes
 
 - Code-remediation pass: API errors preserve status/payload, timeout and safe parsing added, 402 credit states handled in thread/practice/Q&A flows, and thread navigation/composer keyboard/latest-message behavior improved.
@@ -122,6 +153,7 @@ Stabilization pass completed for static audit and platform export gates. Live Fi
 - Final code-remediation web/Android/iOS exports after back-navigation changes: passed.
 - Git whitespace check: passed.
 - Live native runtime/device test: not executed; no connected app runtime/device.
+- Follow-up: Android/iOS exports and lint/tsc could not be re-run after the Windows `npm ci`/node_modules permission failure.
 - Live Firebase/backend E2E test: not executed in this session.
 - Runtime device check not completed because no app runtime/device was connected; Google/Apple remain deferred.
 - Repository Git state observed; pre-existing modifications remain untouched.

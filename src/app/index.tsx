@@ -14,7 +14,7 @@ export default function IndexScreen() {
     );
   }
 
-  if (!user) return <Redirect href="/(auth)/sign-in" />;
+  if (!user) return <Redirect href="/landing" />;
   if (profileError) {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24 }}>
